@@ -1,129 +1,690 @@
-<!doctype html>
-<html lang="fr-CA">
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Abdelkader Bouzourine, analyste de données et consultant BI à Montréal. Découvrez ses tableaux de bord Power BI et ses analyses de données.">
-  <meta name="theme-color" content="#f4f7f7">
-  <title>Abdelkader Bouzourine | Portfolio BI</title>
-  <link rel="icon" href="static/assets/PowerBI.svg" type="image/svg+xml">
+  <meta name="description" content="Portfolio d'Abdelkader Bouzourine, data analyst et consultant BI à Montréal : tableaux de bord Power BI, modélisation DAX, Power Query, automatisation Python et projets analytiques.">
+  <meta name="author" content="Abdelkader Bouzourine">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0c0e12">
+  <title>Abdelkader Bouzourine · Data Analyst & Consultant BI | Power BI, Montréal</title>
+
+  <!-- Open Graph / partage social -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Abdelkader Bouzourine">
+  <meta property="og:title" content="Abdelkader Bouzourine · Data Analyst & Consultant BI">
+  <meta property="og:description" content="Tableaux de bord Power BI, modélisation DAX, Power Query et automatisation Python. Projets analytiques et parcours professionnel.">
+  <meta property="og:image" content="static/assets/abdelkader-dashboard-banner.jpg">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:locale:alternate" content="en_CA">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Abdelkader Bouzourine · Data Analyst & Consultant BI">
+  <meta name="twitter:description" content="Tableaux de bord Power BI, modélisation DAX, Power Query et automatisation Python.">
+  <meta name="twitter:image" content="static/assets/abdelkader-dashboard-banner.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="static/assets/PowerBI.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="landing-bi.css">
+  <link rel="stylesheet" href="static/tailwind.css">
+  <link rel="stylesheet" href="static/styles.css">
+
+  <!-- Données structurées : profil de la personne (schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Abdelkader Bouzourine",
+    "jobTitle": "Data Analyst et Consultant en intelligence d'affaires",
+    "description": "Analyste de données et consultant BI à Montréal : tableaux de bord Power BI, modélisation DAX, ETL avec Power Query et Python, qualité des données et automatisation.",
+    "email": "abdel.bouzourine.ti@gmail.com",
+    "telephone": "+1-438-221-3326",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Montréal",
+      "addressRegion": "QC",
+      "addressCountry": "CA"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/abdelkader-bouzourine-data-analyst/"
+    ],
+    "knowsAbout": ["Power BI", "DAX", "Power Query", "Python", "SQL", "Pandas", "Salesforce NPSP", "Streamlit", "Business Intelligence", "Qualité des données"],
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "HEC Montréal" },
+      { "@type": "CollegeOrUniversity", "name": "Collège de Bois-de-Boulogne" }
+    ]
+  }
+  </script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Aller au contenu</a>
-  <header class="site-header proof">
-    <div class="container nav-row">
-      <a class="wordmark" href="#accueil" aria-label="Abdelkader Bouzourine, accueil">Abdelkader<br>Bouzourine<span aria-hidden="true">.</span></a>
-      <nav aria-label="Navigation principale">
-        <a href="#projets">Projets</a>
-        <a href="#approche">Approche</a>
-        <a href="#expertise">Expertise</a>
+<body class="antialiased">
+
+  <!-- Top Scroll Progress Indicator -->
+  <div class="top-progress" aria-hidden="true">
+    <div class="top-progress-bar"></div>
+  </div>
+
+  <!-- Ambient Aurora Glows -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10" aria-hidden="true">
+    <div class="hero-glow-sphere aurora-blob aurora-drift-1" style="width: 50vw; height: 50vw; top: -15vw; left: -10vw; background: radial-gradient(circle, rgba(33, 145, 144, 0.18) 0%, transparent 70%);"></div>
+    <div class="hero-glow-sphere aurora-blob aurora-drift-2" style="width: 45vw; height: 45vw; top: 30vh; right: -12vw; background: radial-gradient(circle, rgba(87, 199, 133, 0.14) 0%, transparent 70%);"></div>
+    <div class="hero-glow-sphere aurora-blob aurora-drift-3" style="width: 55vw; height: 55vw; bottom: -20vh; left: 20vw; background: radial-gradient(circle, rgba(33, 145, 144, 0.12) 0%, transparent 70%);"></div>
+  </div>
+
+  <!-- Fixed Translucent Header -->
+  <header class="site-header py-4">
+    <div class="section-container flex items-center justify-between">
+
+      <!-- Logo / Brand -->
+      <a href="#home" class="flex items-center gap-2 group text-decoration-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#219190] to-[#57C785] p-0.5 shadow-lg shadow-[#219190]/20 flex items-center justify-center">
+          <div class="w-full h-full bg-[#0c0e12] rounded-[10px] flex items-center justify-center">
+            <span class="font-extrabold text-sm tracking-tight text-white group-hover:text-[#57C785] transition-colors">AB</span>
+          </div>
+        </div>
+        <span class="font-bold text-lg tracking-tight text-white hidden sm:inline">
+          Bouzourine<span class="text-[#57C785]">.</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 bg-white/[0.03] p-1.5 rounded-full border border-white/5 backdrop-blur-md" aria-label="Navigation principale">
+        <a href="#home" class="nav-link active" data-i18n="nav.home">Accueil</a>
+        <a href="#works" class="nav-link" data-i18n="nav.works">Travaux</a>
+        <a href="#skills" class="nav-link" data-i18n="nav.skills">Compétences</a>
+        <a href="#timeline" class="nav-link" data-i18n="nav.timeline">Parcours</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
       </nav>
-      <a class="nav-contact" href="mailto:abdel.bouzourine.ti@gmail.com">Me contacter</a>
+
+      <!-- Action Buttons & Language Switcher -->
+      <div class="flex items-center gap-3">
+        <!-- Language Switcher -->
+        <div class="flex items-center gap-1 bg-white/[0.04] p-1 rounded-full border border-white/5" role="group" aria-label="Choisir la langue">
+          <button class="lang-btn active" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ar">AR</button>
+        </div>
+
+        <!-- CV download -->
+        <a href="static/projects/cv-abdelkader-bouzourine.pdf" download class="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-all hover:border-[#57C785]/40" data-i18n="nav.resume">
+          CV ↓
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="menu-toggle-btn md:hidden p-2 rounded-lg text-gray-300 hover:text-white bg-white/5 border border-white/10" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+          </svg>
+        </button>
+      </div>
+
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero proof" id="accueil" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="identity">Abdelkader Bouzourine<br>Analyste de données et consultant BI<br>Montréal, Québec</p>
-          <h1 id="hero-title">Des données aux décisions.</h1>
-          <p class="hero-lead">Je transforme les données complexes en tableaux de bord utiles aux équipes.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projets">Voir mes projets</a>
-            <a class="text-link" href="static/projects/cv-abdelkader-bouzourine.pdf" download>Télécharger mon CV</a>
+  <!-- Mobile Drawer -->
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Menu mobile">
+    <div class="flex flex-col gap-4 text-center text-xl font-semibold">
+      <a href="#home" class="py-3 text-gray-300 hover:text-white" data-i18n="nav.home">Accueil</a>
+      <a href="#works" class="py-3 text-gray-300 hover:text-white" data-i18n="nav.works">Travaux</a>
+      <a href="#skills" class="py-3 text-gray-300 hover:text-white" data-i18n="nav.skills">Compétences</a>
+      <a href="#timeline" class="py-3 text-gray-300 hover:text-white" data-i18n="nav.timeline">Parcours</a>
+      <a href="#contact" class="py-3 text-[#57C785]" data-i18n="nav.contact">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="min-h-screen pt-32 pb-16 flex items-center relative overflow-hidden section-container">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center w-full">
+
+        <!-- Left Column: Copy -->
+        <div class="lg:col-span-7 flex flex-col z-10">
+
+          <!-- Availability Badge -->
+          <div class="mb-6">
+            <div class="hero-status-pill">
+              <span class="w-2 h-2 rounded-full bg-[#57C785] animate-ping"></span>
+              <span class="w-2 h-2 rounded-full bg-[#57C785] -ml-3"></span>
+              <span data-i18n="hero.badge">DISPONIBLE POUR MISSIONS · DATA ANALYST & CONSULTANT BI</span>
+            </div>
+          </div>
+
+          <!-- Main Title -->
+          <h1 class="hero-title mb-4">
+            <span data-i18n="hero.titlePrefix">Abdelkader</span><br>
+            <span class="highlight" data-i18n="hero.titleSuffix">Bouzourine</span>
+          </h1>
+
+          <!-- Role -->
+          <p class="text-xl sm:text-2xl font-semibold text-gray-300 mb-5 tracking-tight" data-i18n="hero.role">
+            Data Analyst · Consultant Business Intelligence
+          </p>
+
+          <!-- Lead Paragraph -->
+          <p class="text-base sm:text-lg text-gray-400 max-w-2xl leading-relaxed mb-8" data-i18n="hero.lead">
+            J'aide les équipes à découvrir l'histoire cachée derrière leurs données et à la transformer en décisions mesurables et en actions concrètes.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-4 mb-8">
+            <a href="#works" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold text-[#0c0e12] bg-gradient-to-r from-[#219190] via-[#57C785] to-[#34d399] shadow-lg shadow-[#219190]/30 hover:scale-105 transition-transform" data-i18n="hero.ctaWorks">
+              Explorer mes travaux ↓
+            </a>
+
+            <a href="mailto:abdel.bouzourine.ti@gmail.com?subject=Discussion%20autour%20d%27un%20caf%C3%A9" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#57C785]/40 transition-all hover:-translate-y-0.5" data-i18n="hero.ctaChat">
+              Discussion autour d'un café ☕
+            </a>
+
+            <a href="static/projects/cv-abdelkader-bouzourine.pdf" download class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm font-semibold text-gray-300 hover:text-white bg-white/[0.02] border border-white/5 hover:border-white/20 transition-all" data-i18n="hero.ctaResume">
+              Télécharger CV ↓
+            </a>
+          </div>
+
+          <!-- Social Quick Links -->
+          <div class="flex flex-wrap items-center gap-6 text-sm text-gray-400">
+            <a href="mailto:abdel.bouzourine.ti@gmail.com" class="hover:text-[#57C785] transition-colors flex items-center gap-1.5">
+              <img src="static/assets/email.svg" class="w-4 h-4 opacity-75" alt="Email">
+              abdel.bouzourine.ti@gmail.com
+            </a>
+            <span class="text-gray-700">|</span>
+            <a href="tel:+14382213326" class="hover:text-[#57C785] transition-colors">438-221-3326</a>
+            <span class="text-gray-700">|</span>
+            <a href="https://www.linkedin.com/in/abdelkader-bouzourine-data-analyst/" target="_blank" rel="noopener noreferrer" class="hover:text-[#57C785] transition-colors flex items-center gap-1.5">
+              <img src="static/assets/linkedin.svg" class="w-4 h-4 opacity-75" alt="LinkedIn">
+              LinkedIn
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Showcase Card -->
+        <div class="lg:col-span-5 relative flex justify-center">
+
+          <div class="hero-glass-card w-full max-w-lg">
+
+            <!-- Metric Floating Badges (issus du CV) -->
+            <div class="hero-metric-badge badge-top-left">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#57C785]"></span>
+              <div>
+                <strong class="text-white font-bold block">−80 %</strong>
+                <span class="text-[11px] text-gray-400">Erreurs de saisie (scan)</span>
+              </div>
+            </div>
+
+            <div class="hero-metric-badge badge-bottom-right">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#219190]"></span>
+              <div>
+                <strong class="text-white font-bold block">10+</strong>
+                <span class="text-[11px] text-gray-400">Tableaux de bord Power BI</span>
+              </div>
+            </div>
+
+            <!-- Banner Visual -->
+            <div class="relative aspect-[4/3] overflow-hidden bg-gray-950">
+              <img src="static/assets/abdelkader-dashboard-banner.jpg" width="1672" height="941" fetchpriority="high" alt="Tableau de bord Power BI et analyse décisionnelle Abdelkader Bouzourine" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0c0e12] via-transparent to-black/30"></div>
+            </div>
+
+            <!-- Terminal Mockup Bar -->
+            <div class="terminal-bar">
+              <div class="terminal-dots">
+                <span class="terminal-dot bg-red-500/80"></span>
+                <span class="terminal-dot bg-yellow-500/80"></span>
+                <span class="terminal-dot bg-green-500/80"></span>
+              </div>
+              <span class="text-xs text-[#57C785] font-mono">$</span>
+              <span id="hero-terminal-code" class="text-xs text-gray-300 font-mono flex-1"></span>
+              <span class="terminal-cursor"></span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Bouncing Scroll Indicator -->
+      <div class="absolute bottom-4 left-0 right-0 flex flex-col items-center justify-center text-center text-xs text-gray-400 pointer-events-none">
+        <span class="mb-2 tracking-wide uppercase font-semibold text-[11px]" data-i18n="hero.scrollPrompt">
+          Faites défiler vers le bas et vous comprendrez ce que je veux dire
+        </span>
+        <svg class="w-5 h-5 text-[#57C785] animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+        </svg>
+      </div>
+
+    </section>
+
+    <!-- INFINITE MARQUEE BANNER 1 -->
+    <div class="marquee-container py-6 border-y border-white/5 bg-white/[0.01]">
+      <div class="marquee-track">
+        <div class="marquee-item" data-i18n="marquee.t1">Intelligence d'Affaires · Tableaux de bord Power BI · Modélisation DAX · Nettoyage Power Query · Modèle en Étoile · KPI Métier · Reporting Exécutif · Architecture Décisionnelle · </div>
+        <div class="marquee-item" aria-hidden="true" data-i18n="marquee.t1">Intelligence d'Affaires · Tableaux de bord Power BI · Modélisation DAX · Nettoyage Power Query · Modèle en Étoile · KPI Métier · Reporting Exécutif · Architecture Décisionnelle · </div>
+      </div>
+    </div>
+
+    <!-- WORKS / PROJECTS SECTION -->
+    <section id="works" class="py-24 section-container relative">
+
+      <!-- Section Heading -->
+      <div class="max-w-3xl mb-12">
+        <h2 class="section-heading mb-3" data-i18n="works.eyebrow">Mes travaux</h2>
+        <h3 class="text-2xl sm:text-4xl font-bold text-white mb-3" data-i18n="works.title">Là où je garde ma curiosité</h3>
+        <p class="text-gray-400 text-base sm:text-lg leading-relaxed" data-i18n="works.subtitle">
+          Des analyses interactives et des modèles de données qui relient la complexité des chiffres aux décisions d'affaires.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap gap-2.5 sm:gap-3 mb-12" role="group" aria-label="Filtrer par catégorie">
+        <button class="filter-btn active" data-filter="all">
+          <span data-i18n="works.filters.all">En vedette (5)</span>
+        </button>
+        <button class="filter-btn" data-filter="bi">
+          <span data-i18n="works.filters.bi">BI & Tableaux de bord (2)</span>
+        </button>
+        <button class="filter-btn" data-filter="business">
+          <span data-i18n="works.filters.business">Commerce & Export (1)</span>
+        </button>
+        <button class="filter-btn" data-filter="research">
+          <span data-i18n="works.filters.research">Territoire & Sport (2)</span>
+        </button>
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
+        <!-- Rendered dynamically by static/app.js -->
+      </div>
+
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="py-24 section-container relative">
+
+      <!-- Section Heading -->
+      <div class="max-w-3xl mb-14">
+        <h2 class="section-heading mb-3" data-i18n="skills.eyebrow">Mes compétences</h2>
+        <h3 class="text-2xl sm:text-4xl font-bold text-white mb-3" data-i18n="skills.title">Les outils que j'utilise le plus</h3>
+        <p class="text-gray-400 text-base sm:text-lg leading-relaxed" data-i18n="skills.subtitle">
+          Une boîte à outils moderne pour passer de la question métier brute à une solution d'intelligence décisionnelle pérenne.
+        </p>
+      </div>
+
+      <!-- 4 Bento Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- Group 1: BI & Visualisation -->
+        <div class="skill-bento-card">
+          <div class="flex items-center gap-2 mb-6">
+            <div class="w-6 h-6 rounded bg-[#219190]/20 flex items-center justify-center text-[#57C785]">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+              </svg>
+            </div>
+            <h4 class="text-lg font-bold text-white" data-i18n="skills.groups.bi">BI & Visualisation</h4>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-3">
+            <a href="https://powerbi.microsoft.com/" target="_blank" rel="noopener noreferrer" class="skill-icon-item" title="Microsoft Power BI">
+              <img src="static/assets/PowerBI.svg" alt="Power BI">
+              <span class="skill-name">Power BI</span>
+            </a>
+            <a href="https://learn.microsoft.com/power-query/" target="_blank" rel="noopener noreferrer" class="skill-icon-item" title="Power Query">
+              <img src="static/assets/powerquery.svg" alt="Power Query">
+              <span class="skill-name">Power Query</span>
+            </a>
+            <span class="skill-icon-item" title="DAX">
+              <span class="skill-mono" style="--mono:#2B6CB0">DAX</span>
+              <span class="skill-name">DAX</span>
+            </span>
+            <a href="https://www.microsoft.com/excel" target="_blank" rel="noopener noreferrer" class="skill-icon-item" title="Microsoft Excel">
+              <img src="static/assets/excel.svg" alt="Excel">
+              <span class="skill-name">Excel</span>
+            </a>
+            <a href="https://streamlit.io/" target="_blank" rel="noopener noreferrer" class="skill-icon-item" title="Streamlit">
+              <img src="static/assets/streamlit.svg" alt="Streamlit">
+              <span class="skill-name">Streamlit</span>
+            </a>
           </div>
         </div>
-        <figure class="hero-work crop" data-slot="hero" data-kind="product" data-alt="Visuel du projet Power BI Coffee Sales">
-          <img src="static/assets/projects/coffee-sales.jpg" width="1600" height="900" alt="Page de couverture du rapport Coffee Sales" fetchpriority="high">
-          <figcaption data-keep>Coffee Sales, pilotage commercial dans Power BI</figcaption>
-        </figure>
-      </div>
-      <div class="hero-foot container"><span>Power BI / SQL / Python</span><span>Du besoin métier au rapport exploitable</span></div>
-    </section>
 
-    <section class="work-section container" id="projets" aria-labelledby="projects-title">
-      <div class="section-heading">
-        <h2 id="projects-title">Des analyses à explorer.</h2>
-        <p>Chaque projet part d’une question métier et aboutit à une lecture plus claire des données.</p>
-      </div>
-      <article class="featured-work">
-        <a class="featured-image crop" href="static/projects/coffee-sales.pdf" target="_blank" rel="noopener" aria-label="Ouvrir l’étude de cas Coffee Sales en PDF">
-          <img src="static/assets/projects/coffee-sales.jpg" width="1600" height="900" alt="Vue du rapport Power BI Coffee Sales" loading="lazy">
-        </a>
-        <div class="featured-copy">
-          <h3>Coffee Sales</h3>
-          <p>Suivi du chiffre d’affaires, des volumes et des canaux de vente sur douze mois.</p>
-          <p class="tools">Power BI, DAX, analyse commerciale</p>
-          <a class="case-link" href="static/projects/coffee-sales.pdf" target="_blank" rel="noopener">Consulter l’étude de cas <span aria-hidden="true">↗</span></a>
+        <!-- Group 2: Données & ETL -->
+        <div class="skill-bento-card">
+          <div class="flex items-center gap-2 mb-6">
+            <div class="w-6 h-6 rounded bg-[#219190]/20 flex items-center justify-center text-[#57C785]">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7c0-1.1 3.6-2 8-2s8 .9 8 2-3.6 2-8 2-8-.9-8-2zm0 0v10c0 1.1 3.6 2 8 2s8-.9 8-2V7M4 12c0 1.1 3.6 2 8 2s8-.9 8-2"/>
+              </svg>
+            </div>
+            <h4 class="text-lg font-bold text-white" data-i18n="skills.groups.cloud">Données & ETL</h4>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-3">
+            <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer" class="skill-icon-item" title="Python">
+              <img src="static/assets/python.svg" alt="Python">
+              <span class="skill-name">Python</span>
+            </a>
+            <a href="https://pandas.pydata.org/" target="_blank" rel="noopener noreferrer" class="skill-icon-item" title="Pandas">
+              <img src="static/assets/Pandas.svg" alt="Pandas">
+              <span class="skill-name">Pandas</span>
+            </a>
+            <span class="skill-icon-item" title="SQL">
+              <span class="skill-mono" style="--mono:#3B82C4">SQL</span>
+              <span class="skill-name">SQL</span>
+            </span>
+            <a href="https://sqlite.org/" target="_blank" rel="noopener noreferrer" class="skill-icon-item" title="SQLite">
+              <img src="static/assets/skills/sqlite.svg" alt="SQLite">
+              <span class="skill-name">SQLite</span>
+            </a>
+            <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer" class="skill-icon-item" title="Google Colab">
+              <img src="static/assets/skills/googlecolab.svg" alt="Google Colab">
+              <span class="skill-name">Google Colab</span>
+            </a>
+          </div>
         </div>
-      </article>
-      <div class="project-index" aria-label="Autres projets">
-        <article class="project-row">
-          <img src="static/assets/projects/car-analytics.jpg" width="1600" height="900" alt="Aperçu de l’analyse du marché automobile" loading="lazy">
-          <div><h3>CarAnalytics</h3><p>Prix et segments du marché automobile au Caire.</p></div>
-          <a href="static/projects/car-analytics.pdf" target="_blank" rel="noopener" aria-label="Ouvrir CarAnalytics en PDF">Voir le projet <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="project-row">
-          <img src="static/assets/projects/global-tea-trade.jpg" width="1600" height="900" alt="Aperçu de l’analyse des échanges de thé" loading="lazy">
-          <div><h3>Global Tea Trade</h3><p>Importations et exportations de thé à l’échelle mondiale.</p></div>
-          <a href="static/projects/global-tea-trade.pdf" target="_blank" rel="noopener" aria-label="Ouvrir Global Tea Trade en PDF">Voir le projet <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="project-row">
-          <img src="static/assets/projects/gatineau-traffic.jpg" width="1600" height="900" alt="Aperçu du rapport sur la circulation à Gatineau" loading="lazy">
-          <div><h3>Gatineau, circulation</h3><p>Volumes de circulation et qualité des données ouvertes.</p></div>
-          <a href="static/projects/gatineau-traffic.pdf" target="_blank" rel="noopener" aria-label="Ouvrir le projet Gatineau en PDF">Voir le projet <span aria-hidden="true">↗</span></a>
-        </article>
+
+        <!-- Group 3: CRM & Plateformes -->
+        <div class="skill-bento-card">
+          <div class="flex items-center gap-2 mb-6">
+            <div class="w-6 h-6 rounded bg-[#219190]/20 flex items-center justify-center text-[#57C785]">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a4 4 0 00-5-3.87M9 20H4v-2a4 4 0 015-3.87m6-4.13a4 4 0 11-8 0 4 4 0 018 0zm6 2a3 3 0 11-6 0 3 3 0 016 0zM6 10a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <h4 class="text-lg font-bold text-white" data-i18n="skills.groups.dev">CRM & Plateformes de dons</h4>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-3">
+            <a href="https://www.salesforce.com/" target="_blank" rel="noopener noreferrer" class="skill-icon-item" title="Salesforce NPSP">
+              <img src="static/assets/Salesforce.svg" alt="Salesforce">
+              <span class="skill-name">Salesforce NPSP</span>
+            </a>
+            <span class="skill-icon-item" title="Donorbox">
+              <span class="skill-mono" style="--mono:#1F8A5B">DB</span>
+              <span class="skill-name">Donorbox</span>
+            </span>
+            <span class="skill-icon-item" title="CanadaHelps">
+              <span class="skill-mono" style="--mono:#C8102E">CH</span>
+              <span class="skill-name">CanadaHelps</span>
+            </span>
+            <span class="skill-icon-item" title="Benevity">
+              <span class="skill-mono" style="--mono:#0F766E">BV</span>
+              <span class="skill-name">Benevity</span>
+            </span>
+            <span class="skill-icon-item" title="PetPoint">
+              <span class="skill-mono" style="--mono:#D97706">PP</span>
+              <span class="skill-name">PetPoint</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Group 4: Automatisation & IA -->
+        <div class="skill-bento-card">
+          <div class="flex items-center gap-2 mb-6">
+            <div class="w-6 h-6 rounded bg-[#219190]/20 flex items-center justify-center text-[#57C785]">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <h4 class="text-lg font-bold text-white" data-i18n="skills.groups.ai">Automatisation & IA appliquée</h4>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-3">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="skill-icon-item" title="GitHub">
+              <img src="static/assets/github.svg" alt="GitHub">
+              <span class="skill-name">GitHub</span>
+            </a>
+            <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer" class="skill-icon-item" title="VS Code">
+              <span class="skill-mono" style="--mono:#007ACC">VS</span>
+              <span class="skill-name">VS Code</span>
+            </a>
+            <a href="https://n8n.io/" target="_blank" rel="noopener noreferrer" class="skill-icon-item" title="n8n">
+              <img src="static/assets/skills/n8n.svg" alt="n8n">
+              <span class="skill-name">n8n</span>
+            </a>
+            <span class="skill-icon-item" title="Agents d'IA">
+              <span class="skill-mono" style="--mono:#57C785; color:#0c0e12">IA</span>
+              <span class="skill-name">Agents IA</span>
+            </span>
+            <span class="skill-icon-item" title="Modèles de langage (LLM)">
+              <span class="skill-mono" style="--mono:#7C3AED">LLM</span>
+              <span class="skill-name">LLM</span>
+            </span>
+          </div>
+        </div>
+
       </div>
-      <a class="all-work" href="portfolio-complet.html#works">Explorer tout le portfolio <span aria-hidden="true">↗</span></a>
+
     </section>
 
-    <section class="approach-band" id="approche" aria-labelledby="approach-title">
-      <div class="container approach-grid">
-        <h2 id="approach-title">La bonne question avant le bon graphique.</h2>
-        <div class="approach-body">
-          <p>Je clarifie le besoin, prépare les données, construis le modèle et conçois le rapport autour des décisions à prendre.</p>
-          <ol>
-            <li><span>Comprendre</span><p>Définir les indicateurs avec les équipes.</p></li>
-            <li><span>Structurer</span><p>Nettoyer et relier les sources de données.</p></li>
-            <li><span>Rendre lisible</span><p>Créer des vues qui guident l’action.</p></li>
-          </ol>
+    <!-- INFINITE MARQUEE BANNER 2 -->
+    <div class="marquee-container py-6 border-y border-white/5 bg-white/[0.01]">
+      <div class="marquee-track reverse">
+        <div class="marquee-item" data-i18n="marquee.t2">Python & SQL · Pandas · Google Colab · Salesforce NPSP · Traitement ETL · Qualité des données · Automatisation · Data Storytelling · </div>
+        <div class="marquee-item" aria-hidden="true" data-i18n="marquee.t2">Python & SQL · Pandas · Google Colab · Salesforce NPSP · Traitement ETL · Qualité des données · Automatisation · Data Storytelling · </div>
+      </div>
+    </div>
+
+    <!-- CAREER MAP SECTION -->
+    <section id="timeline" class="py-24 section-container relative">
+
+      <!-- Section Heading -->
+      <div class="max-w-3xl mb-14">
+        <h2 class="section-heading mb-3" data-i18n="timeline.eyebrow">Parcours</h2>
+        <h3 class="text-2xl sm:text-4xl font-bold text-white mb-3" data-i18n="timeline.title">Du support TI au conseil en BI</h3>
+        <p class="text-gray-400 text-base sm:text-lg leading-relaxed" data-i18n="timeline.subtitle">
+          Mon parcours professionnel, étape par étape, jusqu'au poste de consultant BI que j'occupe aujourd'hui.
+        </p>
+      </div>
+
+      <!-- Career scene: illustrated map. Pins and callout are rendered by static/app.js -->
+      <div class="career-scene" id="career-scene">
+        <svg class="career-bg" viewBox="0 0 1129 681" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0b1820"/>
+              <stop offset="1" stop-color="#16333c"/>
+            </linearGradient>
+            <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1d5a48"/>
+              <stop offset="1" stop-color="#14402f"/>
+            </linearGradient>
+          </defs>
+          <rect width="1129" height="681" fill="url(#sky)"/>
+          <!-- Mountains -->
+          <polygon points="560,110 640,10 720,110" fill="#2b4f6b"/>
+          <polygon points="600,105 680,30 760,105" fill="#34607f"/>
+          <polygon points="640,30 690,-5 740,35 720,100 660,100" fill="#f4f7fa" opacity="0.9"/>
+          <polygon points="740,110 800,50 870,110" fill="#2b4f6b"/>
+          <polygon points="790,100 860,-20 940,100" fill="#34607f"/>
+          <polygon points="850,30 880,5 905,35 880,60" fill="#f4f7fa" opacity="0.9"/>
+          <polygon points="930,110 1010,20 1090,110" fill="#2b4f6b"/>
+          <polygon points="980,105 1040,35 1110,105" fill="#34607f"/>
+          <!-- Lake -->
+          <rect x="0" y="225" width="1129" height="115" fill="#1d4b58"/>
+          <path d="M60 280 q30 -8 60 0 t60 0 M420 300 q30 -8 60 0 t60 0 M880 265 q30 -8 60 0 t60 0" stroke="#2f6d7a" stroke-width="2" fill="none"/>
+          <!-- Hills -->
+          <path d="M0 330 Q200 260 420 320 T900 320 T1129 300 L1129 681 L0 681 Z" fill="url(#land)"/>
+          <path d="M0 400 Q260 350 520 420 T1129 400 L1129 681 L0 681 Z" fill="#1a4c3c" opacity="0.9"/>
+          <!-- Village houses (left) -->
+          <rect x="85" y="185" width="26" height="30" fill="#e0a458"/><polygon points="82,185 98,168 116,185" fill="#b5652b"/>
+          <rect x="120" y="185" width="26" height="30" fill="#d9ead3"/><polygon points="117,185 133,168 151,185" fill="#4f8f6f"/>
+          <rect x="155" y="185" width="26" height="30" fill="#f2c46d"/><polygon points="152,185 168,168 186,185" fill="#9a4f2a"/>
+          <rect x="190" y="185" width="26" height="30" fill="#f0a8a0"/><polygon points="187,185 203,168 221,185" fill="#7a3b2e"/>
+          <!-- Tower and city -->
+          <rect x="340" y="120" width="60" height="110" fill="#4b7fa1"/>
+          <rect x="352" y="95" width="36" height="28" fill="#4b7fa1"/>
+          <rect x="360" y="75" width="20" height="22" fill="#6ea4c4"/>
+          <rect x="350" y="150" width="8" height="10" fill="#f2c46d"/><rect x="372" y="170" width="8" height="10" fill="#f2c46d"/>
+          <!-- Castle (right top) -->
+          <rect x="660" y="140" width="110" height="75" fill="#e8eef2"/>
+          <polygon points="665,140 675,95 685,140" fill="#c7d3dc"/><polygon points="690,140 700,85 710,140" fill="#c7d3dc"/>
+          <polygon points="715,140 725,100 735,140" fill="#c7d3dc"/><polygon points="740,140 750,95 760,140" fill="#c7d3dc"/>
+          <rect x="695" y="180" width="26" height="35" fill="#2a4a5a"/>
+          <circle cx="716" cy="120" r="5" fill="#f2c46d"/>
+          <!-- Trees -->
+          <g fill="#0f3a2e"><ellipse cx="540" cy="205" rx="8" ry="18"/><ellipse cx="560" cy="200" rx="8" ry="18"/><ellipse cx="840" cy="205" rx="9" ry="20"/><ellipse cx="865" cy="205" rx="9" ry="20"/></g>
+          <!-- Harbour (right) -->
+          <rect x="890" y="310" width="110" height="30" fill="#3a6b8c"/>
+          <rect x="905" y="275" width="26" height="36" fill="#e85d4a"/><rect x="935" y="275" width="26" height="36" fill="#f2c46d"/><rect x="965" y="275" width="26" height="36" fill="#57C785"/>
+          <rect x="925" y="350" width="8" height="60" fill="#e0a458"/><rect x="1000" y="340" width="8" height="70" fill="#e0a458"/>
+          <path d="M1020 250 L1020 340 M1020 250 L1085 262" stroke="#e0a458" stroke-width="6" fill="none"/>
+          <!-- Lower city -->
+          <rect x="420" y="520" width="45" height="160" fill="#263c52"/><rect x="470" y="470" width="50" height="210" fill="#2f4a63"/>
+          <rect x="525" y="500" width="40" height="180" fill="#263c52"/><rect x="570" y="540" width="60" height="140" fill="#2f4a63"/>
+          <rect x="478" y="490" width="6" height="8" fill="#f2c46d"/><rect x="492" y="520" width="6" height="8" fill="#f2c46d"/>
+          <!-- Warehouse and palms -->
+          <polygon points="735,520 800,470 855,520" fill="#3c5a6a"/>
+          <rect x="740" y="520" width="110" height="60" fill="#3c5a6a"/>
+          <rect x="775" y="550" width="40" height="30" fill="#0f1f29"/>
+          <g fill="#2e8b57"><path d="M1040 600 q-20 -20 -40 -18 q20 0 40 18z"/><path d="M1040 600 q20 -22 45 -15 q-22 2 -45 15z"/><path d="M1040 600 q-6 -25 6 -40 q4 22 -6 40z"/></g>
+          <!-- River (left) -->
+          <path d="M180 340 C 120 420, 90 500, 60 681" stroke="#2a8fa0" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <!-- Antenna -->
+          <path d="M400 290 L390 390 M400 290 L410 390 M395 330 L405 330" stroke="#8fd8c4" stroke-width="3" fill="none"/>
+          <circle cx="400" cy="290" r="6" fill="#8fd8c4"/>
+        </svg>
+
+        <!-- Checkpoint path (drawn over the scene) -->
+        <svg class="career-path" viewBox="0 0 1129 681" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path id="career-path-line" d="M215 612 C330 650 600 650 716 595 S880 470 876 435 C862 330 700 250 600 210" fill="none" stroke="#a6f08a" stroke-width="4" stroke-linecap="round" stroke-dasharray="0" />
+          <!-- Car driving along the checkpoint path (position set by static/app.js) -->
+          <g id="career-car">
+            <g transform="scale(1.1)">
+              <path d="M-22 6 L-22 -2 Q-22 -6 -16 -6 L-8 -7 L-2 -14 Q0 -16 4 -16 L12 -15 Q16 -14 18 -9 L22 -6 Q24 -4 24 0 L24 6 Z" fill="#ff6b6b" stroke="#0c0e12" stroke-width="1"/>
+              <path d="M-6 -7 L-1 -13 L4 -13 L10 -8 Z" fill="#cfe9ff"/>
+              <rect x="20" y="-3" width="4" height="3" fill="#fff6c2"/>
+              <circle cx="-12" cy="7" r="5" fill="#111"/><circle cx="14" cy="7" r="5" fill="#111"/>
+              <circle cx="-12" cy="7" r="2" fill="#ccc"/><circle cx="14" cy="7" r="2" fill="#ccc"/>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Pins are rendered here by static/app.js -->
+        <div class="career-pins" id="career-pins"></div>
+
+        <!-- Checkpoint counter -->
+        <div class="career-counter">
+          <span class="career-counter-ring" id="career-counter-value">4/4</span>
+          <div>
+            <p class="career-counter-title">checkpoints</p>
+            <p class="career-counter-sub">2007 → aujourd'hui</p>
+          </div>
         </div>
       </div>
+
+      <!-- Selected checkpoint details -->
+      <div class="career-callout" id="career-callout" aria-live="polite"></div>
+
     </section>
 
-    <section class="expertise container" id="expertise" aria-labelledby="expertise-title">
-      <h2 id="expertise-title">Mes outils de travail.</h2>
-      <div class="expertise-grid">
-        <div><h3>Visualiser</h3><p>Power BI, Power Query, DAX, Excel</p></div>
-        <div><h3>Préparer</h3><p>SQL, Python, Pandas, modélisation de données</p></div>
-        <div><h3>Connecter</h3><p>Salesforce NPSP, Donorbox, PetPoint, Streamlit</p></div>
+    <!-- CONTACT / COLLABORATION SECTION -->
+    <section id="contact" class="py-28 section-container relative text-center">
+
+      <!-- Ambient Radial Backlight -->
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none -z-10" aria-hidden="true">
+        <div class="w-[500px] h-[500px] rounded-full bg-gradient-to-br from-[#219190]/20 to-[#57C785]/15 blur-[120px]"></div>
       </div>
-    </section>
 
-    <section class="contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-grid">
-        <h2 id="contact-title">Parlons de vos données.</h2>
-        <div>
-          <p>Un besoin Power BI, une question de qualité des données ou un projet d’automatisation ?</p>
-          <a class="button button-primary" href="mailto:abdel.bouzourine.ti@gmail.com?subject=Projet%20BI">Écrire à Abdelkader</a>
-          <a class="contact-email" href="mailto:abdel.bouzourine.ti@gmail.com">abdel.bouzourine.ti@gmail.com</a>
+      <div class="max-w-3xl mx-auto flex flex-col items-center">
+
+        <p class="hero-status-pill mb-6" data-i18n="contact.eyebrow">
+          Disponible pour une collaboration
+        </p>
+
+        <h2 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight mb-6" data-i18n="contact.title">
+          Donnons une direction à vos données.
+        </h2>
+
+        <p class="text-gray-300 text-base sm:text-lg max-w-2xl leading-relaxed mb-10" data-i18n="contact.subtitle">
+          Besoin d'un tableau de bord sur mesure, d'une refonte de modèle décisionnel ou d'un accompagnement analytique ? Échangeons dès aujourd'hui.
+        </p>
+
+        <!-- Main Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-4 mb-12">
+          <a href="mailto:abdel.bouzourine.ti@gmail.com" class="inline-flex items-center gap-2 px-8 py-4 rounded-full text-base font-bold text-[#0c0e12] bg-gradient-to-r from-[#219190] via-[#57C785] to-[#34d399] shadow-xl shadow-[#219190]/30 hover:scale-105 transition-transform" data-i18n="contact.emailBtn">
+            Planifier un échange par Email ↗
+          </a>
+
+          <a href="mailto:abdel.bouzourine.ti@gmail.com?subject=Discussion%20autour%20d%27un%20caf%C3%A9" class="inline-flex items-center gap-2 px-7 py-4 rounded-full text-base font-semibold text-white bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#57C785]/40 transition-all hover:-translate-y-0.5" data-i18n="contact.chatBtn">
+            Discussion autour d'un café ☕
+          </a>
+
+          <a href="static/projects/cv-abdelkader-bouzourine.pdf" download class="inline-flex items-center gap-2 px-7 py-4 rounded-full text-base font-semibold text-white bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#57C785]/40 transition-all hover:-translate-y-0.5" data-i18n="contact.cvBtn">
+            Télécharger mon CV ↓
+          </a>
         </div>
+
+        <!-- Social Media Badges -->
+        <div class="flex items-center justify-center gap-8 text-sm font-semibold text-gray-400">
+          <a href="https://www.linkedin.com/in/abdelkader-bouzourine-data-analyst/" target="_blank" rel="noopener noreferrer" class="hover:text-[#57C785] transition-colors flex items-center gap-2">
+            <img src="static/assets/linkedin.svg" class="w-5 h-5 opacity-80" alt="LinkedIn">
+            <span data-i18n="contact.linkedinBtn">LinkedIn ↗</span>
+          </a>
+          <a href="tel:+14382213326" class="hover:text-[#57C785] transition-colors flex items-center gap-2">
+            <span data-i18n="contact.phoneBtn">438-221-3326</span>
+          </a>
+          <a href="mailto:abdel.bouzourine.ti@gmail.com" class="hover:text-[#57C785] transition-colors flex items-center gap-2">
+            <img src="static/assets/email.svg" class="w-5 h-5 opacity-80" alt="Email">
+            Email
+          </a>
+        </div>
+
       </div>
+
+      <!-- Footer curve SVG -->
+      <div class="mt-16 w-full opacity-20 pointer-events-none">
+        <img src="static/assets/footer-curve.svg" class="w-full h-auto" alt="">
+      </div>
+
     </section>
+
   </main>
 
-  <footer class="site-footer proof">
-    <div class="container footer-grid">
-      <p>Abdelkader Bouzourine<br><span>Analyste de données et consultant BI</span></p>
-      <div><a href="portfolio-complet.html">Portfolio complet</a><a href="https://www.linkedin.com/in/abdelkader-bouzourine-data-analyst/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="static/projects/cv-abdelkader-bouzourine.pdf" download>CV</a></div>
-      <small>Montréal, Québec<br>© 2026 Abdelkader Bouzourine</small>
+  <!-- FOOTER -->
+  <footer class="py-10 border-t border-white/5 bg-[#0a0d12]">
+    <div class="section-container flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-gray-500">
+
+      <div class="flex items-center gap-3">
+        <strong class="text-white font-bold" data-i18n="footer.name">Abdelkader Bouzourine</strong>
+        <span>·</span>
+        <span data-i18n="footer.tagline">Data Analyst · Consultant BI</span>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <a href="#home" class="hover:text-gray-300 transition-colors" data-i18n="nav.home">Accueil</a>
+        <a href="#works" class="hover:text-gray-300 transition-colors" data-i18n="nav.works">Travaux</a>
+        <a href="#skills" class="hover:text-gray-300 transition-colors" data-i18n="nav.skills">Compétences</a>
+        <a href="#timeline" class="hover:text-gray-300 transition-colors" data-i18n="nav.timeline">Parcours</a>
+        <a href="#contact" class="hover:text-gray-300 transition-colors" data-i18n="nav.contact">Contact</a>
+      </div>
+
+      <div>
+        <small>© 2026 Abdelkader Bouzourine. <span data-i18n="footer.rights">Tous droits réservés.</span></small>
+      </div>
+
     </div>
   </footer>
-  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } }; document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+
+  <!-- FLOATING BACK TO TOP BUTTON -->
+  <button class="back-to-top-btn" aria-label="Retour en haut">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+    </svg>
+  </button>
+
+  <!-- INTERACTIVE PROJECT MODAL POPUP -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button id="modal-close-btn" class="modal-close-btn" aria-label="Fermer la fenêtre">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+      <div id="modal-dialog-content">
+        <!-- Injected dynamically by static/app.js -->
+      </div>
+    </div>
+  </div>
+
+  <script src="static/app.js"></script>
 </body>
 </html>
